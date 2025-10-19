@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      width: 350px;
+      padding: 20px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+    
+    h1 {
+      font-size: 22px;
+      margin: 0 0 20px 0;
+      text-align: center;
+      font-weight: 600;
+    }
+    
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 15px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      color: #333;
+    }
+    
+    .status {
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    
+    .status.authenticated {
+      background-color: #d4edda;
+      color: #155724;
+      border: 2px solid #28a745;
+    }
+    
+    .status.not-authenticated {
+      background-color: #fff3cd;
+      color: #856404;
+      border: 2px solid #ffc107;
+    }
+    
+    .info {
+      font-size: 13px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .label {
+      font-weight: 600;
+      color: #555;
+    }
+    
+    .value {
+      color: #333;
+      font-size: 12px;
+    }
+    
+    button {
+      width: 100%;
+      padding: 12px;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 600;
+      margin-top: 10px;
+      transition: all 0.3s;
+    }
+    
+    button.primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    
+    button.primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+    
+    button.secondary {
+      background-color: #6c757d;
+    }
+    
+    button.secondary:hover {
+      background-color: #5a6268;
+    }
+    
+    button.success {
+      background-color: #28a745;
+    }
+    
+    button.success:hover {
+      background-color: #218838;
+    }
+    
+    button.danger {
+      background-color: #dc3545;
+    }
+    
+    button.danger:hover {
+      background-color: #c82333;
+    }
+    
+    button:disabled {
+      background-color: #ccc;
+      cursor: not-allowed;
+      transform: none;
+    }
+    
+    .hidden {
+      display: none;
+    }
+    
+    .steps {
+      background: #f8f9fa;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 15px;
+    }
+    
+    .steps h3 {
+      margin: 0 0 10px 0;
+      font-size: 14px;
+      color: #495057;
+    }
+    
+    .steps ol {
+      margin: 0;
+      padding-left: 20px;
+      color: #6c757d;
+      font-size: 12px;
+    }
+    
+    .steps li {
+      margin-bottom: 5px;
+    }
+    
+    .icon {
+      font-size: 48px;
+      text-align: center;
+      margin-bottom: 15px;
+    }
+  </style>
+</head>
+<body>
+  <h1>📧 Gmail Monitor</h1>
+  
+  <!-- 未認証画面 -->
+  <div id="notAuthenticatedView" class="hidden">
+    <div class="card">
+      <div class="icon">🔐</div>
+      <div class="status not-authenticated">
+        ⚠️ Googleアカウント未接続
+      </div>
+      <p style="text-align: center; font-size: 13px; color: #666; margin: 15px 0;">
+        Gmail監視を開始するには、Googleアカウントで認証してください。
+      </p>
+      <button id="loginBtn" class="primary">
+        🚀 Googleで接続する
+      </button>
+    </div>
+    
+    <div class="card steps">
+      <h3>📝 使い方</h3>
+      <ol>
+        <li>「Googleで接続する」をクリック</li>
+        <li>Googleアカウントを選択して許可</li>
+        <li>自動的にGmail監視開始！</li>
+      </ol>
+    </div>
+  </div>
+  
+  <!-- 認証済み画面 -->
+  <div id="authenticatedView" class="hidden">
+    <div class="card">
+      <div class="status authenticated">
+        ✅ Gmail監視中
+      </div>
+      
+      <div class="info">
+        <span class="label">状態:</span>
+        <span class="value" id="monitoring">監視中</span>
+      </div>
+      
+      <div class="info">
+        <span class="label">最終チェック:</span>
+        <span class="value" id="lastCheck">未チェック</span>
+      </div>
+      
+      <button id="testBtn" class="success">
+        ✉️ テストメール送信
+      </button>
+      
+      <button id="logoutBtn" class="danger">
+        🚪 ログアウト
+      </button>
+    </div>
+    
+    <div class="card" style="padding: 12px; text-align: center;">
+      <p style="margin: 0; font-size: 12px; color: #6c757d;">
+        60秒ごとに新着メールをチェック中
+      </p>
+    </div>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
+
